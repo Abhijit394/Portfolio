@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhijit Moharana - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              secondary: "#10B981",
+            },
+            animation: {
+              "bounce-slow": "bounce 3s linear infinite",
+              "spin-slow": "spin 8s linear infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .parallax {
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s, transform 0.5s;
+      }
+      .animate-fade-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .typewriter {
+        overflow: hidden;
+        border-right: 0.15em solid #3b82f6;
+        white-space: nowrap;
+        margin: 0 auto;
+        letter-spacing: 0.15em;
+        animation: typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #3b82f6;
+        }
+      }
+      .gradient-text {
+        background: linear-gradient(45deg, #3b82f6, #10b981);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+      }
+      .card-hover {
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .skill-bar {
+        transition: width 1s ease-in-out;
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 2s infinite;
+      }
+      @keyframes pulse-glow {
+        0% {
+          box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <header
+      class="fixed w-full bg-white bg-opacity-90 shadow-md z-50 transition-all duration-300"
+      id="navbar"
+    >
+      <nav class="container mx-auto px-6 py-3">
+        <div class="flex justify-between items-center">
+          <a href="#home" class="text-2xl font-bold text-primary"
+            >Abhijit Moharana</a
+          >
+          <ul class="hidden md:flex space-x-8">
+            <li>
+              <a
+                href="#home"
+                class="text-gray-800 hover:text-primary transition duration-300"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="#about"
+                class="text-gray-800 hover:text-primary transition duration-300"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#skills"
+                class="text-gray-800 hover:text-primary transition duration-300"
+                >Skills</a
+              >
+            </li>
+            <li>
+              <a
+                href="#projects"
+                class="text-gray-800 hover:text-primary transition duration-300"
+                >Projects</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="text-gray-800 hover:text-primary transition duration-300"
+                >Contact</a
+              >
+            </li>
+          </ul>
+          <button class="md:hidden" id="menu-toggle">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div class="md:hidden mt-4 hidden" id="mobile-menu">
+          <a
+            href="#home"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >About</a
+          >
+          <a
+            href="#skills"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >Skills</a
+          >
+          <a
+            href="#projects"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >Projects</a
+          >
+          <a
+            href="#testimonials"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >Testimonials</a
+          >
+          <a
+            href="#blog"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >Blog</a
+          >
+          <a
+            href="#contact"
+            class="block py-2 text-gray-800 hover:text-primary transition duration-300"
+            >Contact</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section
+        id="home"
+        class="h-screen flex items-center justify-center parallax"
+        style="
+          background-image: url('https://images.unsplash.com/photo-1601774413815-680709e72df9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+        "
+      >
+        <div class="text-center text-white">
+          <h1 class="text-5xl font-bold mb-4 gradient-text animate-pulse-glow">
+            Abhijit Moharana
+          </h1>
+          <p class="text-2xl mb-8 typewriter">
+            Data Analyst and UI/UX Designer
+          </p>
+          <a
+            href="https://github.com/Abhijit394"
+            class="bg-primary hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105 animate-bounce-slow"
+            >Get in Touch</a
+          >
+        </div>
+      </section>
+
+      <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+          <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+            About Me
+          </h2>
+          <div class="flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+              <img
+                src="https://avatars.githubusercontent.com/u/183800658?v=4"
+                alt="Abhijit Moharana"
+                class="rounded-full shadow-lg mx-auto animate-float"
+              />
+            </div>
+            <div class="md:w-1/2">
+              <p class="text-gray-700 leading-relaxed mb-4 animate-on-scroll">
+                Hello! I'm a passionate UI/UX designer and data enthusiast who
+                blends creativity with insights to design user-friendly digital
+                experiences.
+              </p>
+              <p class="text-gray-700 leading-relaxed mb-4 animate-on-scroll">
+                With a focus on usability and data-driven decisions, I craft
+                designs that are both visually engaging and strategically
+                impactful.
+              </p>
+              <div
+                class="flex flex-wrap justify-center gap-4 animate-on-scroll"
+              >
+                <span
+                  class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-primary hover:text-white transition duration-300 transform hover:scale-110"
+                  >HTML</span
+                >
+                <span
+                  class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-primary hover:text-white transition duration-300 transform hover:scale-110"
+                  >CSS</span
+                >
+                <span
+                  class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-primary hover:text-white transition duration-300 transform hover:scale-110"
+                  >UI/UX Design</span
+                >
+                <span
+                  class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-primary hover:text-white transition duration-300 transform hover:scale-110"
+                  >Data Analytics</span
+                >
+                <span
+                  class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-primary hover:text-white transition duration-300 transform hover:scale-110"
+                  >Video Editing</span
+                >
+                <span
+                  class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-primary hover:text-white transition duration-300 transform hover:scale-110"
+                  >Python</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+          <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+            My Skills
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+              <h3 class="text-xl font-semibold mb-4 text-primary">
+                Frontend Development
+              </h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >HTML</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">80%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700">CSS</span>
+                    <span class="text-sm font-medium text-gray-700">75%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >Python</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">80%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+              <h3 class="text-xl font-semibold mb-4 text-primary">
+                UI/UX Design
+              </h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >Figma</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">75%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >Adobe XD</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">70%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >illustrator/Photoshop</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">65%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+              <h3 class="text-xl font-semibold mb-4 text-primary">
+                Other Skills
+              </h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >Canva</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">90%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >Micreosoft Office Suit</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">85%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700"
+                      >Video Editing (premeor Pro)</span
+                    >
+                    <span class="text-sm font-medium text-gray-700">70%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div
+                      class="bg-primary h-2.5 rounded-full skill-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+          <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+            My Projects
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover group"
+            >
+              <img
+                src="https://raw.githubusercontent.com/Abhijit394/Global-AI-Impact-Dashboard/main/Screenshot%202025-07-15%20125626.png
+"
+                alt="Project 1"
+                class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-semibold mb-2 text-primary">
+                  Global Ai impact Dashboard
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  I designed the interface with a focus on usability (UI/UX) and
+                  developed the dashboard using Tablue,Powerbi and Excel. This
+                  project demonstrates my ability to merge data analytics with
+                  user-centered design to create meaningful, easy-to-understand
+                  insights for global users.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+                    >Powerbi</span
+                  >
+                  <span
+                    class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+                    >Tablue</span
+                  >
+                  <span
+                    class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+                    >Excel</span
+                  >
+                </div>
+                <a
+                  href="https://github.com/Abhijit394/Global-AI-Impact-Dashboard/blob/main/Screenshot%202025-07-15%20125626.png"
+                  class="text-primary hover:underline inline-flex items-center"
+                >
+                  View Project
+                  <svg
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden card-hover group"
+            >
+              >
+              <img
+                src="https://github.com/Abhijit394/Global-AI-Impact-Dashboard/blob/main/Screenshot%202025-08-30%20184139.png?raw=true"
+                alt="Project 3"
+                class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-semibold mb-2 text-primary">
+                  Leaf Detection Ai
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  Leaf Detection web app with an AI-powered leaf identification
+                  system, featuring a clean and intuitive UI/UX designed using
+                  Figma and Adobe XD.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+                    >Figma</span
+                  >
+                  <span
+                    class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+                    >Adobe XD</span
+                  >
+                  <span
+                    class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+                    >Ilustrator</span
+                  >
+                </div>
+                <a
+                  href="https://github.com/Abhijit394/Global-AI-Impact-Dashboard/blob/main/Screenshot%202025-08-30%20184139.png"
+                  class="text-primary hover:underline inline-flex items-center"
+                >
+                  View Project
+                  <svg
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+          <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+            Get in Touch
+          </h2>
+          <div class="max-w-lg mx-auto">
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="name" class="block text-gray-700 font-bold mb-2"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                  required
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-gray-700 font-bold mb-2"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                  required
+                />
+              </div>
+              <div>
+                <label for="message" class="block text-gray-700 font-bold mb-2"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="bg-primary hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full transform hover:scale-105 animate-pulse"
+              >
+                Send Message
+              </button>
+            </form>
+            <div id="form-message" class="mt-4 text-center hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+      <div class="container mx-auto px-6 text-center">
+        <p>&copy; 2023 Your Name. All rights reserved.</p>
+        <div class="mt-4 flex justify-center space-x-4">
+          <a
+            href="#"
+            class="text-gray-400 hover:text-white transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="text-gray-400 hover:text-white transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"
+              />
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="text-gray-400 hover:text-white transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Parallax effect for the hero section
+      window.addEventListener("scroll", function () {
+        const parallax = document.querySelector(".parallax");
+        let scrollPosition = window.pageYOffset;
+        parallax.style.backgroundPositionY = scrollPosition * 0.7 + "px";
+      });
+
+      // Animate on scroll
+      const animateOnScroll = () => {
+        const elements = document.querySelectorAll(".animate-on-scroll");
+        elements.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementBottom = element.getBoundingClientRect().bottom;
+          if (elementTop < window.innerHeight && elementBottom > 0) {
+            element.classList.add("animate-fade-in");
+          }
+        });
+      };
+
+      window.addEventListener("scroll", animateOnScroll);
+      animateOnScroll(); // Initial check on page load
+
+      // Form submission handling
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const formMessage = document.getElementById("form-message");
+          formMessage.textContent =
+            "Thank you for your message! We will get back to you soon.";
+          formMessage.classList.remove("hidden");
+          formMessage.classList.add("text-green-600");
+          this.reset();
+        });
+
+      // Typewriter effect
+      const typewriterText = document.querySelector(".typewriter");
+      typewriterText.style.width = "0";
+      setTimeout(() => {
+        typewriterText.style.width = "100%";
+      }, 1000);
+
+      // Mobile menu toggle
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 100) {
+          navbar.classList.add("bg-white", "shadow-md");
+          navbar.classList.remove("bg-transparent");
+        } else {
+          navbar.classList.remove("bg-white", "shadow-md");
+          navbar.classList.add("bg-transparent");
+        }
+      });
+
+      // Animate skill bars
+      const animateSkillBars = () => {
+        const skillBars = document.querySelectorAll(".skill-bar");
+        skillBars.forEach((bar) => {
+          const percentage =
+            bar.parentElement.previousElementSibling.lastElementChild
+              .textContent;
+          bar.style.width = percentage;
+        });
+      };
+
+      // Intersection Observer for skill bars
+      const skillsSection = document.getElementById("skills");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateSkillBars();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      observer.observe(skillsSection);
+    </script>
+  </body>
+</html>
